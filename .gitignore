@@ -1,0 +1,49 @@
+# Variáveis de ambiente e segredos (pydantic-settings)
+.env
+.env.*
+!.env.example
+
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+ENV/
+
+# Bytecode e cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribuição e empacotamento
+build/
+dist/
+*.egg-info/
+.eggs/
+.Python
+
+# Bancos de dados locais (caso use SQLite em testes/dev)
+*.sqlite
+*.sqlite3
+*.db
+
+# Testes e cobertura (pytest / coverage)
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Linters e checagem de tipos
+.mypy_cache/
+.ruff_cache/
+
+# Logs e temporários
+*.log
+*.tmp
+*.bak
+*.swp
+
+.vscode/
+.idea/
