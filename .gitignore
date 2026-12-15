@@ -47,3 +47,6 @@ htmlcov/
 
 .vscode/
 .idea/
+node_modules/
+*.tsbuildinfo
+frontend/dist/
