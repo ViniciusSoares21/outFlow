@@ -7,6 +7,35 @@ export type InstallmentPayment = {
   paid_at: string | null
 }
 
+export type InstallmentOut = {
+   id: number
+    sequence_number: number
+    amount: string
+    due_date: string
+    paid_at: string | null
+    debt: DebtInstallment
+    status: 'paid' | 'pending' | 'overdue'
+}
+
+export type DebtInstallment = {
+  id: number
+  description: string
+  total_amount: string
+  category: CategoryOut
+  payment_destination: PaymentDestinationOut
+}
+
+export type PaymentDestinationOut = {
+  id: number
+  recipient_name: string
+  institution: string
+}
+
+export type CategoryOut = {
+  id: number
+  name: string
+}
+
 export type Debt = {
   id: number
   description: string

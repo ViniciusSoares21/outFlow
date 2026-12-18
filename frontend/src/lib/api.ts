@@ -5,6 +5,7 @@ import type {
   DebtPayload,
   InstallmentPayment,
   InstallmentPayload,
+  InstallmentOut,
   PaymentDestination,
 } from '../types'
 
@@ -53,6 +54,7 @@ export const destinationsApi = {
 
 export const installmentsApi = {
   list: async () => (await api.get<InstallmentPayment[]>('/installment-payments')).data,
+  listMonth: async () => (await api.get<InstallmentOut[]>('/installments')).data,
   get: async (id: number) => (await api.get<InstallmentPayment>(`/installment-payments/${id}`)).data,
   create: async (payload: InstallmentPayload) => (await api.post<InstallmentPayment>('/installment-payments', payload)).data,
   update: async (id: number, payload: InstallmentPayload) =>
