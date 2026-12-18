@@ -60,12 +60,42 @@ const Home = () => {
     },
   ];
 
+  const destinationpayments = () => {
+    const destinationMap: { [key: string]: number } = {};
+
+    installmentsMonth.forEach((installment) => {
+      const destinationName = `${installment.debt.payment_destination.recipient_name} - ${installment.debt.payment_destination.institution}`;
+      const amount = parseFloat(installment.amount);
+
+      if (destinationMap[destinationName]) {
+        destinationMap[destinationName] += amount;
+      } else {
+        destinationMap[destinationName] = amount;
+      }
+    });
+
+    return Object.entries(destinationMap).map(([name, total]) => ({
+      name,
+      total,
+    }));
+  }
+
   return (
     <main className="bg-slate-100 min-h-screen p-4">
       <div className="flex gap-4">
         {cards.map((card) => (
           <SummaryCard key={card.title} {...card} />
         ))}
+      </div>
+      <div className="mt-10 border border-gray-300 p-4 bg-white rounded-xl shadow w-100">
+        <h4 className="font-semibold text-gray-600">Para onde vai meu Dinheiro</h4>
+        <p className="text-gray-500 text-xs mt-2">Pagamentos esperados por destino</p>
+          {destinationpayments().map((dest) => (
+            <div key={dest.name} className="flex gap-4 mt-2 justify-between items-center border-b border-gray-200 p-2">
+              <p>{dest.name}</p>
+              <p>{currencyFormatter.format(dest.total)}</p>
+            </div>
+          ))}
       </div>
       <div className="mt-10 border border-gray-300 p-4 bg-white rounded-xl shadow">
         <h4 className="font-semibold text-gray-600">Contas de {nameMonth}</h4>
