@@ -1,9 +1,11 @@
 from collections.abc import Sequence
 from datetime import date
+from decimal import Decimal
 
-from sqlalchemy import ColumnElement, and_, or_, select
+from sqlalchemy import ColumnElement, and_, extract, func, or_, select
 from sqlalchemy.orm import Session, joinedload
 
+from app.core.dates import YearMonth
 from app.core.installment_status import InstallmentStatus
 from app.models import Debt, InstallmentPayment
 
@@ -47,3 +49,15 @@ def find_by_period(
     if statuses:
         stmt = stmt.where(_statuses_condition(statuses, today))
     return list(db.scalars(stmt).all())
+
+
+def sum_open_amount_by_month(db: Session) -> dict[YearMonth, Decimal]:
+    year = extract("year", InstallmentPayment.due_date)
+    month = extract("month", InstallmentPayment.due_date)
+    stmt = (
+        select(year, month, func.sum(InstallmentPayment.amount))
+        .where(InstallmentPayment.paid_at.is_(None))
+        .group_by(year, month)
+        .order_by(year, month)
+    )
+    return {YearMonth(int(y), int(m)): total for y, m, total in db.execute(stmt)}
