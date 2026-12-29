@@ -2,8 +2,11 @@ from datetime import date, datetime
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic_core import PydanticCustomError
 
 from app.schemas.installment_payment import InstallmentPaymentOut
+
+MIN_INSTALLMENT_AMOUNT = Decimal("0.01")
 
 
 class DebtBase(BaseModel):
@@ -31,6 +34,16 @@ class DebtCreate(BaseModel):
     def check_due_dates(self):
         if len(self.due_dates) != self.installment_count:
             raise ValueError("due_dates deve ter exatamente installment_count datas")
+        return self
+
+    @model_validator(mode="after")
+    def check_minimum_installment_amount(self):
+        if self.total_amount < self.installment_count * MIN_INSTALLMENT_AMOUNT:
+            raise PydanticCustomError(
+                "installment_amount_too_low",
+                "O valor total é baixo demais para essa quantidade de parcelas: "
+                "cada parcela precisa ter pelo menos R$ 0,01",
+            )
         return self
 
 
